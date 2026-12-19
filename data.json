@@ -1,0 +1,137 @@
+{
+  "updated_at": "2026-12-19T01:16:23.181082Z",
+  "runs": [
+    {
+      "id": "4d51067f-5179-4d26-a37c-7737bad616f0",
+      "activity": "running",
+      "calories": 497.1012268066406,
+      "day": "2026-09-24",
+      "distance": 6446.525456683455,
+      "end_datetime": "2026-09-24T08:43:00.000-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "confirmed",
+      "start_datetime": "2026-09-24T08:00:00.000-04:00"
+    },
+    {
+      "id": "1e564493-b28f-4bb9-8ce1-c0f31825b502",
+      "activity": "running",
+      "calories": 129.5483856201172,
+      "day": "2026-09-29",
+      "distance": 1667.2241216514433,
+      "end_datetime": "2026-09-29T07:23:24.531-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-09-29T07:11:50.362-04:00"
+    },
+    {
+      "id": "3d5d70a5-6754-4b7f-a31c-68f0992066ee",
+      "activity": "running",
+      "calories": 251.33909606933594,
+      "day": "2026-10-01",
+      "distance": 3221.8027209309616,
+      "end_datetime": "2026-10-01T07:23:27.927-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-10-01T07:01:05.395-04:00"
+    },
+    {
+      "id": "f03a84f2-6a05-4150-bc48-05c3ca37b356",
+      "activity": "running",
+      "calories": 124.85972595214844,
+      "day": "2026-10-03",
+      "distance": 1693.1916412138085,
+      "end_datetime": "2026-10-03T08:19:17.977-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-10-03T08:09:28.486-04:00"
+    },
+    {
+      "id": "e36597ee-513b-4d28-b6d4-77a5f8076d54",
+      "activity": "running",
+      "calories": 103.34752655029297,
+      "day": "2026-10-07",
+      "distance": 1621.8700374800692,
+      "end_datetime": "2026-10-07T07:27:43.046-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-10-07T07:19:48.911-04:00"
+    },
+    {
+      "id": "55ff5357-8f3a-4ba1-854d-c6605161af22",
+      "activity": "running",
+      "calories": 258.9366455078125,
+      "day": "2026-10-14",
+      "distance": 3217.9923038753145,
+      "end_datetime": "2026-10-14T07:42:00.000-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "confirmed",
+      "start_datetime": "2026-10-14T07:17:00.000-04:00"
+    },
+    {
+      "id": "641f04c3-2f2a-4f76-846d-e2f8f1217649",
+      "activity": "running",
+      "calories": 247.7427215576172,
+      "day": "2026-10-25",
+      "distance": 3214.6446975051595,
+      "end_datetime": "2026-10-25T09:20:51.094-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-10-25T08:59:19.654-04:00"
+    },
+    {
+      "id": "c66e3fea-a21f-4778-8096-061f1bc00a39",
+      "activity": "running",
+      "calories": 248.5679168701172,
+      "day": "2026-10-28",
+      "distance": 3215.208136120567,
+      "end_datetime": "2026-10-28T07:38:26.580-04:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-10-28T07:17:57.229-04:00"
+    },
+    {
+      "id": "a6147bfb-954c-4ca2-a29f-d48fcd1eaeed",
+      "activity": "running",
+      "calories": 448.8603210449219,
+      "day": "2026-11-25",
+      "distance": 4824.246942507939,
+      "end_datetime": "2026-11-25T12:35:28.594-06:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-11-25T11:51:53.423-06:00"
+    },
+    {
+      "id": "d501938a-e3d9-46f9-9179-fc1e82490449",
+      "activity": "running",
+      "calories": 111.63584899902344,
+      "day": "2026-11-28",
+      "distance": 1542.9100482942863,
+      "end_datetime": "2026-11-28T08:51:43.099-06:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-11-28T08:42:46.416-06:00"
+    },
+    {
+      "id": "154e071f-0cbe-4a63-89f5-5df2417d7fc5",
+      "activity": "running",
+      "calories": 123.13855743408203,
+      "day": "2026-11-28",
+      "distance": 1603.420875217198,
+      "end_datetime": "2026-11-28T09:48:29.906-06:00",
+      "intensity": "moderate",
+      "label": null,
+      "source": "workout_heart_rate",
+      "start_datetime": "2026-11-28T09:39:27.801-06:00"
+    }
+  ]
+}
