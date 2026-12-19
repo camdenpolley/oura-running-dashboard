@@ -20,10 +20,10 @@ jobs:
 
       - name: Update refresh token secret
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
           if [ -f new_token.txt ]; then
-            echo "Note: For automatic token rotation, add a PAT secret named GH_PAT with repo+secrets scope."
+            gh secret set OURA_REFRESH_TOKEN < new_token.txt
             rm new_token.txt
           fi
 
