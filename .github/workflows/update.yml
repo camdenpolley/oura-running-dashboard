@@ -1,0 +1,36 @@
+name: Update Oura Running Data
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # Runs daily at 8:00 AM EST
+  workflow_dispatch: # Lets you click "Run workflow" manually
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run fetch script
+        env:
+          OURA_CLIENT_ID: ${{ secrets.OURA_CLIENT_ID }}
+          OURA_CLIENT_SECRET: ${{ secrets.OURA_CLIENT_SECRET }}
+          OURA_REFRESH_TOKEN: ${{ secrets.OURA_REFRESH_TOKEN }}
+        run: python3 fetch_oura.py
+
+      - name: Update refresh token secret
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f new_token.txt ]; then
+            echo "Note: For automatic token rotation, add a PAT secret named GH_PAT with repo+secrets scope."
+            rm new_token.txt
+          fi
+
+      - name: Commit data.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add data.json
+          git commit -m "Update running data" || exit 0
+          git push
