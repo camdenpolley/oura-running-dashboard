@@ -19,6 +19,20 @@ def api_get(url, access_token):
     with urllib.request.urlopen(req) as resp:
         return json.loads(resp.read().decode())
 
+def api_get_all(base_url, params, access_token):
+    results = []
+    next_token = None
+    while True:
+        q = dict(params)
+        if next_token:
+            q["next_token"] = next_token
+        resp = api_get(f"{base_url}?{urllib.parse.urlencode(q)}", access_token)
+        results.extend(resp.get("data", []))
+        next_token = resp.get("next_token")
+        if not next_token:
+            break
+    return results
+    
 def get_zone(bpm):
     pct = bpm / MAX_HR
     if pct >= 0.90: return "z5"
@@ -54,13 +68,13 @@ with open("new_token.txt", "w") as f:
 # 2. Fetch last 180 days of workouts
 now = datetime.now(timezone.utc)
 start_date = (now - timedelta(days=180)).strftime("%Y-%m-%d")
-end_date = now.strftime("%Y-%m-%d")
+end_date = (now + timedelta(days=1)).strftime("%Y-%m-%d")
 
-workouts_resp = api_get(
-    f"https://api.ouraring.com/v2/usercollection/workout?start_date={start_date}&end_date={end_date}",
+workouts = api_get_all(
+    "https://api.ouraring.com/v2/usercollection/workout",
+    {"start_date": start_date, "end_date": end_date},
     access_token,
 )
-workouts = workouts_resp.get("data", [])
 
 run_types = {"running", "outdoor_run", "treadmill_running", "trail_running"}
 runs = []
