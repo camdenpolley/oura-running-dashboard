@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Running Progress</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #111; color: #eee; }
+    canvas { background: #1c1c1c; padding: 16px; border-radius: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Running Progress</h1>
+  <p id="status">Loading runs...</p>
+  <canvas id="distanceChart"></canvas>
+
+  <script>
+    fetch('./data.json')
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('status').textContent =
+          `${data.runs.length} runs loaded · Last updated ${new Date(data.updated_at).toLocaleDateString()}`;
+        const labels = data.runs.map(r => r.day);
+        const miles = data.runs.map(r => ((r.distance || 0) / 1609.34).toFixed(2));
+        new Chart(document.getElementById('distanceChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{ label: 'Distance (miles)', data: miles, borderColor: '#4ade80', tension: 0.2 }]
+          }
+        });
+      })
+      .catch(() => {
+        document.getElementById('status').textContent = 'No data.json yet — run the GitHub Action first!';
+      });
+  </script>
+</body>
+</html>
