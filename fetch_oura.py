@@ -76,6 +76,10 @@ workouts = api_get_all(
     access_token,
 )
 
+# testing here
+dec = [w for w in workouts if (w.get("day") or "") >= "2026-12-01"]
+print(f"Total: {len(workouts)} | Dec: {len(dec)}", [(w.get("day"), w.get("activity"), w.get("source")) for w in dec])
+
 run_types = {"running", "outdoor_run", "treadmill_running", "trail_running"}
 runs = []
 
